@@ -67,8 +67,7 @@ function renderOverlay() {
     const container = document.createElement('div');
     container.className = 'lru-container';
 
-    // We display up to 6 tabs for the preview
-    const maxTabs = Math.min(tabList.length, 6);
+    const maxTabs = tabList.length;
 
     for (let i = 0; i < maxTabs; i++) {
         const t = tabList[i];
@@ -129,6 +128,7 @@ function updateSelection() {
     items.forEach((item, i) => {
         if (i === cycleIndex) {
             item.classList.add('selected');
+            item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
         } else {
             item.classList.remove('selected');
         }

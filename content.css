@@ -16,6 +16,8 @@
 
 .lru-container {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 16px;
     background: rgba(30, 30, 30, 0.7);
     padding: 24px;
@@ -23,11 +25,13 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     border: 1px solid rgba(255, 255, 255, 0.1);
     max-width: 90vw;
-    overflow-x: auto;
+    max-height: 80vh;
+    overflow-y: auto;
 }
 
 .lru-tab-item {
     width: 200px;
+    flex-shrink: 0;
     background: rgba(50, 50, 50, 0.8);
     border-radius: 8px;
     overflow: hidden;
