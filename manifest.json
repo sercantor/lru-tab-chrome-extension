@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "LRU Tab Cycler",
+    "version": "1.0",
+    "description": "Mimics Firefox's LRU tab cycle logic with an overlay preview.",
+    "permissions": [
+        "tabs",
+        "activeTab",
+        "commands",
+        "storage"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "chrome_url_overrides": {
+        "newtab": "newtab.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "css": [
+                "content.css"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "commands": {
+        "cycle-tabs": {
+            "suggested_key": {
+                "default": "Alt+Q",
+                "mac": "Alt+Q"
+            },
+            "description": "Cycle through recently used tabs"
+        }
+    }
+}
